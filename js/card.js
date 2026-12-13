@@ -139,27 +139,61 @@ export function pickNextBlessing(excludeText = '') {
   return CHRISTMAS_BLESSINGS[nextIdx] || CHRISTMAS_BLESSINGS[0];
 }
 
-// 智能中文按意群断行排版（绝不拆词、绝不出现末尾孤字）
+// 将单个超长分句均衡拆分为每行 ≤ maxLen 字的整齐短行（无孤字、绝不溢出手机卡片）
+function splitLongClause(str, maxLen = 12) {
+  if (str.length <= maxLen) return [str];
+  const parts = Math.ceil(str.length / maxLen);
+  const per = Math.ceil(str.length / parts);
+  const out = [];
+  for (let i = 0; i < str.length; i += per) {
+    out.push(str.slice(i, i + per));
+  }
+  return out;
+}
+
+// 智能中文按意群断行排版（专为手机端窄屏优化：每行严格 ≤ 12 字，绝不溢出、绝无孤字）
 export function formatBlessingLines(text) {
   const clean = (text || '').trim();
   if (!clean) return ['圣诞快乐！', '愿你岁岁平安喜乐！'];
 
-  // 按中文标点切分为自然意群
-  const clauses = clean.match(/[^，。！？、]+[，。！？、]?/g) || [clean];
-  if (clauses.length === 1) {
-    if (clean.length <= 13) return [clean];
-    const mid = Math.ceil(clean.length / 2);
-    return [clean.slice(0, mid), clean.slice(mid)];
+  const MAX_LINE = 12;
+  const rawClauses = clean.match(/[^，。！？、]+[，。！？、]?/g) || [clean];
+  // 先把本身超过 12 字的长分句拆均衡
+  const clauses = [];
+  for (const c of rawClauses) {
+    clauses.push(...splitLongClause(c, MAX_LINE));
   }
 
-  // 规则 1：首句为短问候（如“圣诞快乐！”“祝你圣诞快乐，”）且后半句 ≤ 14 字，形成上下呼应的贺卡版式
+  if (clauses.length === 1) return clauses;
+
+  // 若首句为短问候（如“圣诞快乐！”），优先独立成首行，余下按 ≤ 12 字合并为 1~2 行
   const first = clauses[0];
-  const rest = clauses.slice(1).join('');
-  if (first.length <= 7 && rest.length >= 6 && rest.length <= 14) {
-    return [first, rest];
+  const restClauses = clauses.slice(1);
+  if (first.length <= 7) {
+    const restJoined = restClauses.join('');
+    if (restJoined.length <= MAX_LINE) {
+      return [first, restJoined];
+    }
+    if (restClauses.length === 2) {
+      return [first, restClauses[0], restClauses[1]];
+    }
+    // 超过 2 段则按最均衡两行合并
+    let bestA = restClauses[0], bestB = restClauses.slice(1).join('');
+    let bestDiff = Infinity;
+    for (let i = 1; i < restClauses.length; i++) {
+      const a = restClauses.slice(0, i).join('');
+      const b = restClauses.slice(i).join('');
+      const diff = Math.abs(a.length - b.length) + (Math.max(a.length, b.length) > MAX_LINE ? 20 : 0);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestA = a;
+        bestB = b;
+      }
+    }
+    return [first, ...splitLongClause(bestA, MAX_LINE), ...splitLongClause(bestB, MAX_LINE)].slice(0, 3);
   }
 
-  // 规则 2：在自然标点处寻找最均衡的两行切分，确保每行都不超长且无孤字
+  // 非短问候开头：寻找每行 ≤ 12 字的最均衡两行
   let bestLines = null;
   let bestScore = Infinity;
   for (let i = 1; i < clauses.length; i++) {
@@ -167,7 +201,7 @@ export function formatBlessingLines(text) {
     const l2 = clauses.slice(i).join('');
     const maxLen = Math.max(l1.length, l2.length);
     const minLen = Math.min(l1.length, l2.length);
-    const penalty = (maxLen > 14 ? (maxLen - 14) * 10 : 0) + (minLen < 4 ? 12 : 0);
+    const penalty = (maxLen > MAX_LINE ? (maxLen - MAX_LINE) * 12 : 0) + (minLen < 4 ? 12 : 0);
     const score = Math.abs(l1.length - l2.length) + penalty;
     if (score < bestScore) {
       bestScore = score;
@@ -175,11 +209,10 @@ export function formatBlessingLines(text) {
     }
   }
 
-  if (bestLines && Math.max(bestLines[0].length, bestLines[1].length) <= 15) {
+  if (bestLines && Math.max(bestLines[0].length, bestLines[1].length) <= MAX_LINE) {
     return bestLines;
   }
 
-  // 规则 3：若意群较多且偏长，拆为优雅的三行短句
   return clauses.slice(0, 3);
 }
 

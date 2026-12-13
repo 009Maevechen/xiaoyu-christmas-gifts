@@ -910,12 +910,15 @@ body.fever-bg .aurora-band {
 }
 
 .blessing-line {
+  width: 100%;
+  max-width: 100%;
   font-size: 15px;
   font-weight: 800;
-  line-height: 1.45;
+  line-height: 1.48;
   letter-spacing: 0.3px;
   text-align: center;
-  word-break: keep-all;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .blessing-line.greeting-lead {

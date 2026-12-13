@@ -15,7 +15,7 @@ import {
   createDioramaStage
 } from './models.js?v=11';
 import { SoundManager } from './audio.js';
-import { getRankInfo, generateGreetingCardDataURL, pickNextBlessing, formatBlessingLines } from './card.js?v=13';
+import { getRankInfo, generateGreetingCardDataURL, pickNextBlessing, formatBlessingLines } from './card.js?v=15';
 import { CinematicSnowFX } from './snow.js?v=6';
 
 const LANES = [-3.25, 0, 3.25];
