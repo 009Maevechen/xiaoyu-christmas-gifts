@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>小鱼礼物派送局 · Merry Christmas</title>
-  <link rel="stylesheet" href="./css/style.css?v=16" />
+  <link rel="stylesheet" href="./css/style.css?v=17" />
 </head>
 <body>
   <!-- 梦幻粉紫夜空与暖金散景灯串背景层 -->
@@ -82,7 +82,6 @@
           <div class="fever-track">
             <div id="fever-fill" class="fever-fill"></div>
           </div>
-          <button id="btn-hud-auto" class="auto-chip active" type="button">🤖 自动空投: 开</button>
         </div>
       </section>
     </div>
@@ -114,28 +113,16 @@
         <span>☁️ 撞乌云3次出局</span>
       </div>
 
-      <div class="start-options-row">
+      <div class="start-options-row" style="justify-content:center;">
         <span id="best-score-label">🏆 最高纪录：0</span>
-        <label class="toggle-label">
-          <input id="chk-auto-drop" type="checkbox" checked />
-          <span>单手自动空投辅助</span>
-        </label>
       </div>
 
       <button id="btn-start" class="primary-cta" type="button">🎄 出发派送礼物！</button>
     </section>
 
-    <!-- 局内底部操控区 -->
+    <!-- 局内底部精简滑屏提示 -->
     <section id="controls-bar" class="hidden">
-      <div class="control-row">
-        <button id="btn-left" class="lane-btn" type="button" aria-label="向左切道">◀</button>
-        <button id="btn-throw" class="throw-btn" type="button">
-          <span>🎁</span>
-          <span id="throw-btn-text">投递礼物</span>
-        </button>
-        <button id="btn-right" class="lane-btn" type="button" aria-label="向右切道">▶</button>
-      </div>
-      <div class="control-hint">单手左右滑屏切换航道 · 自动或轻点投递礼物</div>
+      <div class="control-hint">👈 单手左右滑动切换航道 · 滑1次移1格 👉</div>
     </section>
   </div>
 
@@ -154,8 +141,8 @@
         <div class="rule-step">
           <div class="rule-icon">🎁</div>
           <div class="rule-text">
-            <strong>单手滑屏 + 自动/轻点空投</strong>
-            <span>手指左右滑屏或点左右键切换航道，对准屋顶光圈即可自动空投（也可手动轻点投递）。</span>
+            <strong>单手左右滑屏 + 自动空投</strong>
+            <span>单手左右轻滑切换航道（滑 1 次移 1 格，滑 2 次移 2 格），对准屋顶光圈自动空投礼物！</span>
           </div>
         </div>
         <div class="rule-step">
@@ -218,6 +205,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/game.js?v=16"></script>
+  <script type="module" src="./js/game.js?v=17"></script>
 </body>
 </html>

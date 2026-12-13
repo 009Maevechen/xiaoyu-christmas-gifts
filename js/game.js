@@ -178,11 +178,7 @@ class ChristmasDeliveryGame {
       timerVal: document.getElementById('timer-val'),
       feverTag: document.getElementById('fever-tag'),
       feverFill: document.getElementById('fever-fill'),
-      btnHudAuto: document.getElementById('btn-hud-auto'),
-      chkAutoDrop: document.getElementById('chk-auto-drop'),
       bestLabel: document.getElementById('best-score-label'),
-      btnThrow: document.getElementById('btn-throw'),
-      throwBtnText: document.getElementById('throw-btn-text'),
       banner: document.getElementById('center-banner'),
       floatingLayer: document.getElementById('floating-layer'),
       btnSound: document.getElementById('btn-sound'),
@@ -218,17 +214,8 @@ class ChristmasDeliveryGame {
       });
     });
 
-    // 自动空投开关同步
-    const syncAuto = (val) => {
-      this.autoDrop = val;
-      this.ui.chkAutoDrop.checked = val;
-      this.ui.btnHudAuto.classList.toggle('active', val);
-      this.ui.btnHudAuto.textContent = val ? '🤖 自动空投: 开' : '🤖 自动空投';
-    };
-
-    this.ui.chkAutoDrop.addEventListener('change', (e) => syncAuto(e.target.checked));
-    this.ui.btnHudAuto.addEventListener('click', () => syncAuto(!this.autoDrop));
-    syncAuto(true);
+    // 全程默认自动空投，单手专注滑屏切道
+    this.autoDrop = true;
 
     // 点击出发先展示 1 分钟简洁规则卡片，确认后开始倒计时
     document.getElementById('btn-start').addEventListener('click', () => {
@@ -253,10 +240,6 @@ class ChristmasDeliveryGame {
     });
 
     this.ui.btnHome.addEventListener('click', () => this.returnToMenu());
-
-    document.getElementById('btn-left').addEventListener('click', () => this.moveLane(-1));
-    document.getElementById('btn-right').addEventListener('click', () => this.moveLane(1));
-    this.ui.btnThrow.addEventListener('click', () => this.throwGift());
 
     // 每局游戏最多只能看 2 句祝福语（初始 1 句 + 最多再拆 1 次）
     this.blessingRerollsLeft = 1;
@@ -318,39 +301,38 @@ class ChristmasDeliveryGame {
       }
     });
 
-    // 触屏与鼠标拖拽切道 / 轻点空投
+    // 单手左右滑动：滑动 1 次严格移动 1 格，再滑 1 次移动第 2 格
     let pointerActive = false;
     let startX = 0;
-    let startY = 0;
-    let swipedInGesture = false;
+    let movedThisSwipe = false;
 
     this.canvas.addEventListener('pointerdown', (e) => {
       if (this.state !== 'PLAYING') return;
       pointerActive = true;
       startX = e.clientX;
-      startY = e.clientY;
-      swipedInGesture = false;
+      movedThisSwipe = false;
     });
 
     window.addEventListener('pointermove', (e) => {
-      if (!pointerActive || this.state !== 'PLAYING') return;
+      if (!pointerActive || movedThisSwipe || this.state !== 'PLAYING') return;
       const dx = e.clientX - startX;
-      if (Math.abs(dx) > 34) {
+      if (Math.abs(dx) >= 24) {
         this.moveLane(dx > 0 ? 1 : -1);
-        startX = e.clientX;
-        swipedInGesture = true;
+        movedThisSwipe = true;
       }
     });
 
-    window.addEventListener('pointerup', (e) => {
-      if (!pointerActive) return;
+    const endSwipe = () => {
       pointerActive = false;
-      if (this.state !== 'PLAYING') return;
-      const totalMove = Math.hypot(e.clientX - startX, e.clientY - startY);
-      if (!swipedInGesture && totalMove < 14) {
-        this.throwGift();
-      }
-    });
+      movedThisSwipe = false;
+    };
+    window.addEventListener('pointerup', endSwipe);
+    window.addEventListener('pointercancel', endSwipe);
+
+    // 防止微信浏览器横向滑动触发页面返回手势
+    this.canvas.addEventListener('touchmove', (e) => {
+      if (this.state === 'PLAYING') e.preventDefault();
+    }, { passive: false });
   }
 
   _renderBlessingBox(text) {
@@ -1052,23 +1034,19 @@ class ChristmasDeliveryGame {
       }
     }
 
-    // 瞄准光圈实时锁定提示 & 自动空投辅助
+    // 瞄准光圈实时锁定提示 & 自动空投
     const lockedHouse = this._findTargetHouse();
     this.aimReticle.root.visible = true;
     if (lockedHouse) {
       this.aimReticle.root.setPos(lockedHouse.x, lockedHouse.chimneyTopY + 0.08, lockedHouse.z);
       this.aimReticle.setLocked(true, this.time);
-      this.ui.btnThrow.classList.add('locked-glow');
-      this.ui.throwBtnText.textContent = lockedHouse.isGolden ? '投进红靴 +25!' : '瞄准就绪 · 空投!';
 
-      if (this.autoDrop && this.throwCooldown <= 0 && Math.abs(lockedHouse.z - AIM_Z) < 1.25) {
+      if (this.autoDrop && this.throwCooldown <= 0 && Math.abs(lockedHouse.z - AIM_Z) < 1.35) {
         this.throwGift();
       }
     } else {
       this.aimReticle.root.setPos(this.sleighX, 0.12, AIM_Z);
       this.aimReticle.setLocked(false, this.time);
-      this.ui.btnThrow.classList.remove('locked-glow');
-      this.ui.throwBtnText.textContent = '投递礼物';
     }
 
     // 更新抛物线落下的礼物盒
