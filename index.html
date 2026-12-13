@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>小鱼礼物派送局 · Merry Christmas</title>
+  <link rel="stylesheet" href="./css/style.css?v=13" />
+</head>
+<body>
+  <!-- 梦幻粉紫夜空与暖金散景灯串背景层 -->
+  <div id="sky-backdrop">
+    <div class="aurora-band"></div>
+    <div class="moon-glow"></div>
+    <div class="bokeh-orb" style="width:36px;height:36px;top:18%;left:8%;animation-delay:0s;"></div>
+    <div class="bokeh-orb" style="width:52px;height:52px;top:24%;right:10%;animation-delay:1.1s;"></div>
+    <div class="bokeh-orb" style="width:28px;height:28px;top:38%;left:15%;animation-delay:2.2s;"></div>
+    <div class="bokeh-orb" style="width:44px;height:44px;top:34%;right:18%;animation-delay:0.6s;"></div>
+    <div class="bokeh-orb" style="width:32px;height:32px;top:14%;right:30%;animation-delay:1.7s;"></div>
+  </div>
+
+  <!-- 软萌黏土 WebGL 3D 画布 -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 电影级三层景深飘雪画布 -->
+  <canvas id="snow-fx-canvas"></canvas>
+
+  <!-- 3D 投中加分飘字层 -->
+  <div id="floating-layer"></div>
+
+  <!-- 中央状态提示胶囊 -->
+  <div id="center-banner">🌈 彩虹暴走时刻！</div>
+
+  <!-- 小程序主安全视窗 UI -->
+  <div id="miniapp-shell">
+    <div>
+      <!-- 顶部小程序胶囊栏 -->
+      <header class="mp-topbar">
+        <div class="mp-brand-pill">
+          <span>🎄</span>
+          <span>小鱼礼物派送局</span>
+        </div>
+        <div class="mp-capsule">
+          <button id="btn-sound" class="mp-cap-btn" title="音效开关" aria-label="音效开关">🔔</button>
+          <span class="mp-cap-divider"></span>
+          <button id="btn-home" class="mp-cap-btn" title="返回首页" aria-label="返回首页">🏠</button>
+        </div>
+      </header>
+
+      <!-- 首页发光手写体 Merry Christmas 标题 -->
+      <div id="hero-script-header">
+        <div class="merry-script">Merry Christmas</div>
+        <div class="merry-sub">Wishing you a warm and joyful Christmas ✨</div>
+      </div>
+
+      <!-- 局内实时 HUD -->
+      <section id="hud-panel" class="hidden">
+        <div class="hud-row">
+          <div class="hud-card">
+            <div>
+              <div class="label">欢乐积分</div>
+              <div id="score-val" class="val">0</div>
+            </div>
+          </div>
+
+          <div class="hud-card">
+            <div>
+              <div class="label">生命</div>
+              <div id="lives-val" class="val" style="font-size:16px;letter-spacing:1px;">❤️❤️❤️</div>
+            </div>
+          </div>
+
+          <div id="timer-card" class="hud-card">
+            <div>
+              <div class="label">倒计时</div>
+              <div id="timer-val" class="val">60s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fever-bar-wrap">
+          <span id="fever-tag" class="fever-tag">⭐ 能量 0/5 · 连击 x0</span>
+          <div class="fever-track">
+            <div id="fever-fill" class="fever-fill"></div>
+          </div>
+          <button id="btn-hud-auto" class="auto-chip active" type="button">🤖 自动空投: 开</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 首页盲盒伙伴选择与开始卡片 -->
+    <section id="start-panel">
+      <span class="title-badge">✨ 圣诞微缩黏土 3D 互动小程序 ✨</span>
+      <h1 class="game-title">小鱼礼物派送局</h1>
+      <p class="game-subtitle">飞越雪顶童话镇，完成后领取属于你独一无二的圣诞祝福 ✨</p>
+
+      <div class="partner-picker">
+        <button class="partner-card selected" data-partner="fox" type="button">
+          <span class="emoji">🦊</span>
+          <span class="pname">围巾小狐狸</span>
+        </button>
+        <button class="partner-card" data-partner="reindeer" type="button">
+          <span class="emoji">🦌</span>
+          <span class="pname">红鼻小驯鹿</span>
+        </button>
+        <button class="partner-card" data-partner="penguin" type="button">
+          <span class="emoji">🐧</span>
+          <span class="pname">Pingu 企鹅</span>
+        </button>
+      </div>
+
+      <div class="rules-mini">
+        <span>🏠 烟囱 +10</span>
+        <span>🥾 红靴 +25</span>
+        <span>☁️ 撞乌云3次出局</span>
+      </div>
+
+      <div class="start-options-row">
+        <span id="best-score-label">🏆 最高纪录：0</span>
+        <label class="toggle-label">
+          <input id="chk-auto-drop" type="checkbox" checked />
+          <span>单手自动空投辅助</span>
+        </label>
+      </div>
+
+      <button id="btn-start" class="primary-cta" type="button">🎄 出发派送礼物！</button>
+    </section>
+
+    <!-- 局内底部操控区 -->
+    <section id="controls-bar" class="hidden">
+      <div class="control-row">
+        <button id="btn-left" class="lane-btn" type="button" aria-label="向左切道">◀</button>
+        <button id="btn-throw" class="throw-btn" type="button">
+          <span>🎁</span>
+          <span id="throw-btn-text">投递礼物</span>
+        </button>
+        <button id="btn-right" class="lane-btn" type="button" aria-label="向右切道">▶</button>
+      </div>
+      <div class="control-hint">左右滑屏 / 方向键切道 · 点击画面或空格键空投</div>
+    </section>
+  </div>
+
+  <!-- 开局简洁规则介绍弹窗 -->
+  <div id="rules-modal" class="modal-mask hidden">
+    <div class="rules-sheet">
+      <div class="rules-title">🎄 1 分钟派送小指南</div>
+      <div class="rules-list">
+        <div class="rule-step">
+          <div class="rule-icon">⏱️</div>
+          <div class="rule-text">
+            <strong>限时 1 分钟欢乐派送</strong>
+            <span>在 60 秒倒计时内，驾驶圣诞雪橇为童话镇送出尽可能多的礼物！</span>
+          </div>
+        </div>
+        <div class="rule-step">
+          <div class="rule-icon">🎁</div>
+          <div class="rule-text">
+            <strong>左右切道 + 瞄准空投</strong>
+            <span>左右滑屏 / 方向键切换航道；屋顶光圈变金时点击画面或按空格投递。</span>
+          </div>
+        </div>
+        <div class="rule-step">
+          <div class="rule-icon">💌</div>
+          <div class="rule-text">
+            <strong>躲开乌云 · 领取独一无二的圣诞祝福</strong>
+            <span>撞到空中乌云扣 10 分并扣 1 颗心，撞满 3 次就会输！坚持 1 分钟完成派送，即可拆封属于你独一无二的圣诞祝福！</span>
+          </div>
+        </div>
+      </div>
+      <button id="btn-rules-go" class="primary-cta" type="button">🚀 明白啦，开始 60 秒派送！</button>
+    </div>
+  </div>
+
+  <!-- 60秒结束：自动弹出的圣诞快乐专属贺卡弹窗 -->
+  <div id="result-modal" class="modal-mask hidden">
+    <div class="result-sheet">
+      <!-- 视觉核心：放大占比的圣诞快乐祝福贺卡（40字有趣热点祝福，每次不同） -->
+      <div class="greeting-card-banner">
+        <div class="greeting-script">Merry Christmas</div>
+        <div class="greeting-cn-title">✨ 属于你独一无二的圣诞祝福 ✨</div>
+        <div id="res-blessing-display" class="blessing-quote-box">
+          圣诞快乐！班味一键清空，松弛感拉满！
+        </div>
+        <div class="blessing-tools">
+          <span id="blessing-limit-tip" class="char-tip">💌 每局可拆 2 句专属祝福</span>
+          <button id="btn-shuffle-blessing" class="shuffle-btn" type="button">🎲 再拆一句 (剩1次)</button>
+        </div>
+      </div>
+
+      <div class="result-compact-bar">
+        <div class="score-highlight-row">
+          <span class="sh-label">🏆 本局总分</span>
+          <strong id="res-score" class="sh-num">0</strong>
+        </div>
+        <div id="res-rank" class="rank-pill">🌟 极光传奇派送王</div>
+        <div class="vertical-score-list">
+          <div class="v-score-row"><span>🎁 送达礼物</span><strong id="res-delivered">0</strong></div>
+          <div class="v-score-row"><span>🔥 最高连击</span><strong id="res-combo">0</strong></div>
+          <div class="v-score-row"><span>✨ 完美空投</span><strong id="res-perfect">0</strong></div>
+        </div>
+        <div id="res-best" class="best-tip">历史最高纪录：0</div>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-make-card" class="secondary-btn" type="button">📸 保存贺卡图片</button>
+        <button id="btn-replay" class="replay-btn" type="button">🔄 再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 生成的高清 PNG 圣诞贺卡预览弹层 -->
+  <div id="card-preview-modal" class="modal-mask hidden">
+    <div class="card-preview-box">
+      <img id="card-preview-img" alt="专属圣诞贺卡预览" />
+      <div class="preview-actions">
+        <a id="card-download-link" class="dl-link" download="小鱼礼物派送局-圣诞贺卡.png">💾 下载保存贺卡</a>
+        <button id="btn-close-preview" class="close-prev-btn" type="button">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/game.js?v=13"></script>
+</body>
+</html>
