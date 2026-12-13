@@ -782,7 +782,7 @@ class ChristmasDeliveryGame {
     this.ui.resRank.textContent = this.currentRank.title;
     this.ui.resScore.textContent = String(this.score);
     this.ui.resBest.textContent = failedByClouds
-      ? '☁️ 撞到 3 次乌云挑战失败！不过圣诞祝福依然送给你～'
+      ? '☁️ 撞到 3 次乌云啦，但圣诞祝福依然送给你！'
       : isNewBest
         ? `🎉 刷新历史最高纪录！(${this.bestScore})`
         : `历史最高纪录：${this.bestScore}`;

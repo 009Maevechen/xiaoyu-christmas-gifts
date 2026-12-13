@@ -602,16 +602,18 @@ body.fever-bg .aurora-band {
 
 .result-sheet {
   width: 100%;
-  max-width: 430px;
+  max-width: 356px;
+  max-height: 88dvh;
+  overflow-y: auto;
   background: var(--cream);
   color: #2f243a;
-  border-radius: 30px;
-  padding: 22px 20px 20px;
-  border: 3px solid #ffffff;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+  border-radius: 24px;
+  padding: 14px 14px 14px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 10px;
 }
 
 .rank-pill {
@@ -619,10 +621,10 @@ body.fever-bg .aurora-band {
   background: linear-gradient(135deg, #e63946, #ff758f);
   color: #fff;
   font-weight: 900;
-  font-size: 16px;
-  padding: 6px 18px;
+  font-size: 14px;
+  padding: 5px 15px;
   border-radius: 999px;
-  box-shadow: 0 6px 14px rgba(230, 57, 70, 0.28);
+  box-shadow: 0 5px 12px rgba(230, 57, 70, 0.25);
 }
 
 .final-score-box {
@@ -724,26 +726,26 @@ body.fever-bg .aurora-band {
 }
 
 .secondary-btn {
-  height: 48px;
+  height: 42px;
   border-radius: 999px;
   border: 2px solid var(--berry);
   background: #fff0f3;
   color: var(--berry);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
 }
 
 .replay-btn {
-  height: 48px;
+  height: 42px;
   border-radius: 999px;
   border: none;
   background: linear-gradient(180deg, #ff5c77 0%, #e62e3d 100%);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 5px 0 var(--berry-dark);
+  box-shadow: 0 4px 0 var(--berry-dark);
 }
 
 /* 生成的 PNG 贺卡预览弹层 */
@@ -862,71 +864,71 @@ body.fever-bg .aurora-band {
   line-height: 1.4;
 }
 
-/* ================== 结束弹出的圣诞快乐专属贺卡（视觉核心放大占比） ================== */
+/* ================== 结束弹出的圣诞快乐专属贺卡（精致适配手机微信一屏居中） ================== */
 .greeting-card-banner {
   background: linear-gradient(145deg, #13365a 0%, #205280 56%, #2e6e9e 100%);
-  border-radius: 26px;
-  padding: 28px 20px 22px;
+  border-radius: 20px;
+  padding: 16px 14px 13px;
   text-align: center;
   color: #ffffff;
   position: relative;
   overflow: hidden;
-  border: 2.5px solid #ffd966;
-  box-shadow: 0 12px 28px rgba(19, 54, 90, 0.34);
+  border: 2px solid #ffd966;
+  box-shadow: 0 10px 22px rgba(19, 54, 90, 0.3);
 }
 
 .greeting-script {
   font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", Georgia, cursive, serif;
   font-style: italic;
-  font-size: 42px;
+  font-size: 32px;
   line-height: 1.08;
   color: #fff6d6;
-  text-shadow: 0 0 16px rgba(255, 217, 102, 0.9);
+  text-shadow: 0 0 14px rgba(255, 217, 102, 0.85);
 }
 
 .greeting-cn-title {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
   color: #ffd966;
-  margin-top: 6px;
-  letter-spacing: 1px;
+  margin-top: 3px;
+  letter-spacing: 0.8px;
 }
 
 .blessing-quote-box {
-  margin-top: 16px;
+  margin-top: 10px;
   background: rgba(255, 252, 245, 0.97);
   color: #1c314a;
-  border-radius: 20px;
-  padding: 22px 16px;
-  min-height: 112px;
+  border-radius: 16px;
+  padding: 14px 12px;
+  min-height: 78px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  box-shadow: inset 0 -3px 0 rgba(242, 183, 73, 0.38), 0 6px 16px rgba(10, 26, 48, 0.18);
+  gap: 4px;
+  box-shadow: inset 0 -2px 0 rgba(242, 183, 73, 0.38), 0 4px 12px rgba(10, 26, 48, 0.16);
 }
 
 .blessing-line {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: 0.4px;
+  line-height: 1.45;
+  letter-spacing: 0.3px;
   text-align: center;
   word-break: keep-all;
 }
 
 .blessing-line.greeting-lead {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--berry);
-  letter-spacing: 0.8px;
+  letter-spacing: 0.6px;
 }
 
 .blessing-tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 14px;
+  margin-top: 10px;
   gap: 8px;
 }
 
@@ -935,10 +937,12 @@ body.fever-bg .aurora-band {
   border: 1.5px solid rgba(255, 217, 102, 0.8);
   color: #fff6d6;
   border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 13px;
+  padding: 5px 11px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: opacity 0.2s ease;
 }
 
@@ -949,8 +953,10 @@ body.fever-bg .aurora-band {
 }
 
 .char-tip {
-  font-size: 12px;
-  color: rgba(255, 246, 214, 0.85);
+  font-size: 11px;
+  text-align: left;
+  line-height: 1.35;
+  color: rgba(255, 246, 214, 0.88);
 }
 
 .result-compact-bar {
@@ -958,31 +964,31 @@ body.fever-bg .aurora-band {
   flex-direction: column;
   align-items: center;
   background: #f2f7fc;
-  border-radius: 20px;
-  padding: 16px 16px 14px;
+  border-radius: 16px;
+  padding: 11px 12px 10px;
 }
 
-/* 总分放在称号上方，采用标准 8pt/4pt 游戏排版节奏 */
+/* 总分放在称号上方，紧凑且层级分明 */
 .score-highlight-row {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  gap: 8px;
-  padding: 6px 20px;
+  gap: 6px;
+  padding: 4px 16px;
   background: rgba(255, 246, 224, 0.92);
   border: 1.5px solid rgba(242, 183, 73, 0.5);
   border-radius: 999px;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 }
 
 .score-highlight-row .sh-label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   color: #7a542e;
 }
 
 .score-highlight-row .sh-num {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 900;
   color: var(--berry);
   line-height: 1.1;
@@ -990,40 +996,40 @@ body.fever-bg .aurora-band {
 }
 
 .result-compact-bar .rank-pill {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .vertical-score-list {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .v-score-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  padding: 6px 10px;
   background: rgba(255, 255, 255, 0.86);
-  border-radius: 12px;
-  font-size: 13px;
+  border-radius: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: #5b718a;
 }
 
 .v-score-row strong {
   color: #2b4461;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .result-compact-bar .best-tip {
-  margin-top: 12px;
+  margin-top: 8px;
   text-align: center;
-  line-height: 1.5;
+  line-height: 1.4;
   color: #5b718a;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
