@@ -846,14 +846,14 @@ class ChristmasDeliveryGame {
     const lerpRate = Math.min(1, dt * 6.5);
 
     if (this.state === 'MENU') {
-      const targetEye = [0, 2.45, 7.85];
-      const targetLook = [0, 0.42, -0.3];
+      const targetEye = [0, 2.55, 8.65];
+      const targetLook = [0, 0.08, -0.3];
       for (let i = 0; i < 3; i++) {
         this.camEye[i] += (targetEye[i] - this.camEye[i]) * lerpRate;
         this.camTarget[i] += (targetLook[i] - this.camTarget[i]) * lerpRate;
       }
 
-      const hoverY = 0.72 + Math.sin(this.time * 2.6) * 0.08;
+      const hoverY = 0.86 + Math.sin(this.time * 2.6) * 0.08;
       this.sleighPos[0] += (0 - this.sleighPos[0]) * lerpRate;
       this.sleighPos[1] += (hoverY - this.sleighPos[1]) * lerpRate;
       this.sleighPos[2] += (0.18 - this.sleighPos[2]) * lerpRate;
